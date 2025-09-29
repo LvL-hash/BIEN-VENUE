@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bien-Venue - Find Your Perfect Opportunity</title>
+    <style>
+        /* ==========================================================================
+           ONBOARDING DESIGN SYSTEM
+           ========================================================================== */
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Onboarding Color System - Vibrant & Engaging */
+            --primary-brand: #667eea;           /* Trust Purple */
+            --primary-dark: #764ba2;            /* Deep Purple */
+            --secondary-brand: #00d4ff;         /* Energetic Cyan */
+            --accent-orange: #FF6B35;           /* Warm Orange */
+            --accent-green: #00C9A7;            /* Fresh Green */
+            
+            /* Neutrals */
+            --neutral-900: #111827;
+            --neutral-800: #1F2937;
+            --neutral-700: #374151;
+            --neutral-600: #4B5563;
+            --neutral-500: #6B7280;
+            --neutral-400: #9CA3AF;
+            --neutral-300: #D1D5DB;
+            --neutral-200: #E5E7EB;
+            --neutral-100: #F3F4F6;
+            --neutral-50: #F9FAFB;
+            --white: #FFFFFF;
+            
+            /* Typography */
+            --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            
+            /* Font Sizes */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            
+            /* Spacing */
+            --spacing-1: 0.25rem;
+            --spacing-2: 0.5rem;
+            --spacing-3: 0.75rem;
+            --spacing-4: 1rem;
+            --spacing-5: 1.25rem;
+            --spacing-6: 1.5rem;
+            --spacing-8: 2rem;
+            --spacing-10: 2.5rem;
+            --spacing-12: 3rem;
+            --spacing-16: 4rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Transitions */
+            --transition-fast: 150ms ease-in-out;
+            --transition-base: 300ms ease-in-out;
+            --transition-slow: 500ms ease-in-out;
+        }
+
+        body {
+            font-family: var(--font-family-primary);
+            line-height: 1.6;
+            color: var(--neutral-800);
+            background: linear-gradient(135deg, var(--primary-brand) 0%, var(--primary-dark) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Onboarding Container */
+        .onboarding-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            padding: var(--spacing-6) var(--spacing-4) var(--spacing-4);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--white);
+            border-radius: var(--radius-full);
+            transition: width var(--transition-slow) ease-in-out;
+            width: 0%;
+        }
+
+        /* Slides Container */
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all var(--transition-slow) ease-in-out;
+            display: flex;
+            flex-direction: column;
+            padding: var(--spacing-8) var(--spacing-6);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.previous {
+            transform: translateX(-100%);
+        }
+
+        /* Slide Content */
+        .slide-image {
+            width: 100%;
+            height: 300px;
+            border-radius: var(--radius-2xl);
+            margin-bottom: var(--spacing-8);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: var(--radius-2xl);
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .slide-text {
+            text-align: center;
+        }
+
+        .slide-title {
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: var(--spacing-4);
+            line-height: 1.2;
+        }
+
+        .slide-description {
+            font-size: var(--text-lg);
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navigation {
+            padding: var(--spacing-6) var(--spacing-6) var(--spacing-8);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-4) var(--spacing-8);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            border-radius: var(--radius-xl);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--primary-brand);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-skip {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: none;
+            font-size: var(--text-base);
+            margin-top: var(--spacing-4);
+        }
+
+        .btn-skip:hover {
+            color: var(--white);
+        }
+
+        /* Dots Indicator */
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-2);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.3);
+            transition: all var(--transition-base);
+        }
+
+        .dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-8);
+            background: linear-gradient(135deg, var(--primary-brand) 0%, var(--primary-dark) 100%);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all var(--transition-slow) ease-in-out;
+        }
+
+        .welcome-screen.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .welcome-logo {
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .welcome-tagline {
+            font-size: var(--text-xl);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-12);
+            max-width: 400px;
+        }
+
+        .welcome-image {
+            width: 200px;
+            height: 200px;
+            border-radius: var(--radius-2xl);
+            margin-bottom: var(--spacing-12);
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .slide {
+                padding: var(--spacing-6) var(--spacing-4);
+            }
+            
+            .slide-image {
+                height: 250px;
+                margin-bottom: var(--spacing-6);
+            }
+            
+            .slide-title {
+                font-size: var(--text-2xl);
+            }
+            
+            .slide-description {
+                font-size: var(--text-base);
+            }
+            
+            .navigation {
+                padding: var(--spacing-4) var(--spacing-4) var(--spacing-6);
+            }
+            
+            .welcome-screen {
+                padding: var(--spacing-6);
+            }
+            
+            .welcome-image {
+                width: 150px;
+                height: 150px;
+                margin-bottom: var(--spacing-8);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-image {
+                height: 200px;
+            }
+            
+            .slide-title {
+                font-size: var(--text-xl);
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-in-out;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-in-out;
+        }
+
+        .bounce-in {
+            animation: bounceIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen active">
+        <div class="welcome-image" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+        <h1 class="welcome-logo">bien-Venue</h1>
+        <p class="welcome-tagline">Your gateway to internships, sports trials, and premium services</p>
+        <button class="btn btn-primary bounce-in" onclick="startOnboarding()">
+            Get Started
+        </button>
+    </div>
+
+    <!-- Onboarding Flow -->
+    <div id="onboardingFlow" class="onboarding-container" style="display: none;">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container">
+            <!-- Slide 1: Discover Opportunities -->
+            <div class="slide active" id="slide1">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h2 class="slide-title">Discover Amazing Opportunities</h2>
+                        <p class="slide-description">
+                            Find internships that match your skills, sports trials to showcase your talent, 
+                            and premium services that make life easier.
+                        </p>
+                    </div>
+                    <div class="dots-container">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Geographic Matching -->
+            <div class="slide" id="slide2">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h2 class="slide-title">Local Opportunities Near You</h2>
+                        <p class="slide-description">
+                            We match you with opportunities in your senatorial zone and local government area. 
+                            No more long commutes or relocation hassles.
+                        </p>
+                    </div>
+                    <div class="dots-container">
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Secure Payments -->
+            <div class="slide" id="slide3">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h2 class="slide-title">Secure Solana Payments</h2>
+                        <p class="slide-description">
+                            All payments are processed through Solana Pay and held in secure escrow. 
+                            Your money is safe until services are completed.
+                        </p>
+                    </div>
+                    <div class="dots-container">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Get Started -->
+            <div class="slide" id="slide4">
+                <div class="slide-image" style="background-image: url('https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                <div class="slide-content">
+                    <div class="slide-text">
+                        <h2 class="slide-title">Ready to Begin Your Journey?</h2>
+                        <p class="slide-description">
+                            Join thousands of students and professionals who have found their perfect 
+                            opportunities through bien-Venue. Your future starts here!
+                        </p>
+                    </div>
+                    <div class="dots-container">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot active"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="btn btn-primary" id="nextBtn" onclick="nextSlide()">
+                Continue
+            </button>
+            <button class="btn btn-skip" id="skipBtn" onclick="skipOnboarding()">
+                Skip Introduction
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Onboarding state
+        let currentSlide = 0;
+        const totalSlides = 4;
+        const slides = [
+            'slide1', 'slide2', 'slide3', 'slide4'
+        ];
+
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const onboardingFlow = document.getElementById('onboardingFlow');
+        const progressFill = document.getElementById('progressFill');
+        const nextBtn = document.getElementById('nextBtn');
+        const skipBtn = document.getElementById('skipBtn');
+
+        // Start onboarding
+        function startOnboarding() {
+            welcomeScreen.classList.remove('active');
+            setTimeout(() => {
+                welcomeScreen.style.display = 'none';
+                onboardingFlow.style.display = 'flex';
+                updateProgress();
+            }, 500);
+        }
+
+        // Next slide
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                // Move to next slide
+                document.getElementById(slides[currentSlide]).classList.remove('active');
+                document.getElementById(slides[currentSlide]).classList.add('previous');
+                
+                currentSlide++;
+                
+                document.getElementById(slides[currentSlide]).classList.add('active');
+                updateProgress();
+                
+                // Update button text on last slide
+                if (currentSlide === totalSlides - 1) {
+                    nextBtn.textContent = 'Get Started';
+                    skipBtn.style.display = 'none';
+                }
+            } else {
+                // End onboarding and redirect to client app
+                completeOnboarding();
+            }
+        }
+
+        // Previous slide (optional - could be added with back button)
+        function previousSlide() {
+            if (currentSlide > 0) {
+                document.getElementById(slides[currentSlide]).classList.remove('active');
+                currentSlide--;
+                document.getElementById(slides[currentSlide]).classList.add('active');
+                document.getElementById(slides[currentSlide]).classList.remove('previous');
+                updateProgress();
+                
+                // Reset button text if not on last slide
+                if (currentSlide < totalSlides - 1) {
+                    nextBtn.textContent = 'Continue';
+                    skipBtn.style.display = 'block';
+                }
+            }
+        }
+
+        // Skip onboarding
+        function skipOnboarding() {
+            completeOnboarding();
+        }
+
+        // Update progress bar and dots
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            progressFill.style.width = `${progress}%`;
+            
+            // Update dots
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Complete onboarding and redirect
+        function completeOnboarding() {
+            // Add completion animation
+            onboardingFlow.style.opacity = '0';
+            onboardingFlow.style.transform = 'scale(1.1)';
+            
+            // Store onboarding completion in localStorage
+            localStorage.setItem('bienvenue_onboarding_completed', 'true');
+            
+            // Redirect to client app
+            setTimeout(() => {
+                window.location.href = 'client.html';
+            }, 500);
+        }
+
+        // Swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > swipeThreshold) {
+                if (swipeDistance > 0) {
+                    // Swipe right - previous slide
+                    previousSlide();
+                } else {
+                    // Swipe left - next slide
+                    nextSlide();
+                }
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            } else if (e.key === 'Escape') {
+                skipOnboarding();
+            }
+        });
+
+        // Check if onboarding was already completed
+        window.addEventListener('load', () => {
+            const onboardingCompleted = localStorage.getItem('bienvenue_onboarding_completed');
+            if (onboardingCompleted === 'true') {
+                // Optional: Auto-redirect or show different screen
+                // For now, we'll show welcome screen but could skip directly
+                console.log('Onboarding already completed');
+            }
+        });
+    </script>
+</body>
+</html>
